@@ -1,21 +1,51 @@
-document.getElementById("year").textContent = new Date().getFullYear();
 
+// Ano automático no rodapé
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// Menu para celular
+const menuToggle = document.getElementById("menu-toggle");
+const navigation = document.getElementById("navigation");
+
+menuToggle.addEventListener("click", () => {
+  const opened = navigation.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded", String(opened));
+  menuToggle.textContent = opened ? "✕" : "☰";
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("open");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Carregar vídeos do arquivo JSON
 const grid = document.getElementById("video-grid");
 
 async function loadVideos() {
   try {
-    const response = await fetch("videos.json");
-    if (!response.ok) throw new Error("Não foi possível carregar vídeos.");
+    const response = await fetch("./videos.json");
+
+    if (!response.ok) {
+      throw new Error("Não foi possível carregar os vídeos.");
+    }
 
     const videos = await response.json();
+
     grid.innerHTML = "";
 
-    if (!videos.length) {
-      grid.innerHTML = '<div class="video-empty">Em breve, novos vídeos do RPM Drive!</div>';
+    if (!Array.isArray(videos) || videos.length === 0) {
+      grid.innerHTML =
+        '<div class="video-empty">Novos vídeos em breve! Acompanhe nosso canal no YouTube.</div>';
       return;
     }
 
     videos.forEach(video => {
+      if (!video.id) return;
+
       const card = document.createElement("article");
       card.className = "video-card";
 
@@ -33,27 +63,32 @@ async function loadVideos() {
       info.className = "video-info";
 
       const title = document.createElement("h3");
-      title.textContent = video.title || "Assista ao vídeo";
+      title.textContent = video.title || "Vídeo RPM Drive";
 
       const action = document.createElement("a");
       action.href = link.href;
       action.target = "_blank";
       action.rel = "noopener";
-      action.textContent = "ASSISTIR NO YOUTUBE ↗";
+      action.textContent = "ASSISTIR VÍDEO ↗";
 
-      link.append(img);
+      link.appendChild(img);
       info.append(title, action);
       card.append(link, info);
-      grid.append(card);
+
+      grid.appendChild(card);
     });
+
   } catch (error) {
-    grid.innerHTML = '<div class="video-empty">Confira os vídeos diretamente no <a style="color:#e3262e" href="https://www.youtube.com/@RPMDriveCars/videos">canal RPM Drive ↗</a></div>';
     console.error(error);
+
+    grid.innerHTML =
+      '<div class="video-empty">Não foi possível carregar os vídeos. <a href="https://www.youtube.com/@RPMDriveCars/videos" target="_blank" rel="noopener" style="color:#e3262e">Acesse nosso canal ↗</a></div>';
   }
 }
 
 loadVideos();
 
+// Animações de entrada
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -61,6 +96,10 @@ const observer = new IntersectionObserver(entries => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, {
+  threshold: 0.12
+});
 
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
