@@ -1,88 +1,184 @@
-const SOCIALS = {
-  youtube: "https://www.youtube.com/@RPMDriveCars",
-  instagram: "https://www.instagram.com/rpm_drive211/",
-  tiktok: "https://www.tiktok.com/@rpm.drive.cars"
-};
 
-document.addEventListener("DOMContentLoaded", () => {
-  const menuButton = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".main-nav");
+document.addEventListener("DOMContentLoaded", function () {
 
-  if (menuButton && nav) {
-    menuButton.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("is-open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+  // MENU MOBILE
+  const menuButton = document.getElementById("menu-button");
+  const navigation = document.getElementById("navigation");
+
+  if (menuButton && navigation) {
+
+    menuButton.addEventListener("click", function () {
+
+      navigation.classList.toggle("open");
+
+      const opened = navigation.classList.contains("open");
+
+      menuButton.setAttribute("aria-expanded", opened);
+
+      menuButton.textContent = opened ? "✕" : "☰";
+
     });
 
-    nav.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("is-open");
+    // Fecha o menu depois de clicar em um link
+    navigation.querySelectorAll("a").forEach(function (link) {
+
+      link.addEventListener("click", function () {
+
+        navigation.classList.remove("open");
+
         menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Abrir menu");
+
+        menuButton.textContent = "☰";
+
       });
+
     });
+
   }
 
-  const year = document.getElementById("current-year");
-  if (year) year.textContent = new Date().getFullYear();
 
+  // ANO AUTOMÁTICO NO RODAPÉ
+  const year = document.getElementById("year");
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+
+  // CARREGAR VÍDEOS
   loadVideos();
+
 });
 
+
 async function loadVideos() {
-  const grid = document.getElementById("video-grid");
-  if (!grid) return;
+
+  const container = document.getElementById("video-list");
+
+  if (!container) return;
 
   try {
-    const response = await fetch("videos.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Não foi possível carregar videos.json");
 
-    const data = await response.json();
-    const videos = Array.isArray(data.videos) ? data.videos : [];
+    const response = await fetch("./videos.json", {
+      cache: "no-store"
+    });
 
-    if (videos.length === 0) {
-      grid.innerHTML = `
-        <p class="empty-message">
-          Em breve, novos conteúdos por aqui. Enquanto isso,
-          <a href="${SOCIALS.youtube}" target="_blank" rel="noopener noreferrer"><strong>inscreva-se no YouTube do RPM Drive ↗</strong></a>.
-        </p>`;
-      return;
+    if (!response.ok) {
+      throw new Error("Erro ao carregar videos.json");
     }
 
-    grid.innerHTML = videos.map(video => {
-      const id = escapeHTML(video.id || "");
-      const title = escapeHTML(video.title || "Assista ao conteúdo");
-      const category = escapeHTML(video.category || "RPM DRIVE");
-      const url = video.url || (id ? `https://www.youtube.com/watch?v=${encodeURIComponent(id)}` : SOCIALS.youtube);
-      const thumbnail = video.thumbnail || (id ? `https://img.youtube.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : "");
-      return `
-        <a class="video-card" href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer">
-          <div class="video-thumb">
-            ${thumbnail ? `<img src="${escapeAttribute(thumbnail)}" alt="" loading="lazy">` : ""}
-            <span class="play-icon" aria-hidden="true">▶</span>
-          </div>
-          <div class="video-copy">
-            <small>${category}</small>
-            <h3>${title}</h3>
-          </div>
-        </a>`;
-    }).join("");
+    const data = await response.json();
+
+    const videos = Array.isArray(data.videos)
+      ? data.videos
+      : [];
+
+    if (videos.length === 0) {
+
+      container.innerHTML = `
+        <p class="empty">
+          Em breve, novos vídeos do RPM Drive!
+          Acompanhe nossas redes sociais.
+        </p>
+      `;
+
+      return;
+
+    }
+
+    container.innerHTML = "";
+
+    videos.forEach(function (video) {
+
+      if (!video.id) return;
+
+      const videoId = encodeURIComponent(video.id);
+
+      const title = escapeHTML(
+        video.title || "Vídeo do RPM Drive"
+      );
+
+      const category = escapeHTML(
+        video.category || "RPM DRIVE"
+      );
+
+      const videoUrl =
+        "https://www.youtube.com/watch?v=" + videoId;
+
+      const thumbnail =
+        "https://img.youtube.com/vi/" +
+        videoId +
+        "/hqdefault.jpg";
+
+      const card = document.createElement("a");
+
+      card.className = "video-card";
+
+      card.href = videoUrl;
+
+      card.target = "_blank";
+
+      card.rel = "noopener noreferrer";
+
+      card.innerHTML = `
+        <img
+          class="video-image"
+          src="${thumbnail}"
+          alt="${title}"
+          loading="lazy">
+
+        <div class="video-info">
+
+          <small>${category}</small>
+
+          <h3>${title}</h3>
+
+        </div>
+      `;
+
+      container.appendChild(card);
+
+    });
+
+    if (container.children.length === 0) {
+      container.innerHTML = `
+        <p class="empty">
+          Ainda não existem vídeos cadastrados.
+        </p>
+      `;
+    }
+
   } catch (error) {
-    console.error(error);
-    grid.innerHTML = `
-      <p class="empty-message">
-        Não foi possível carregar a lista de vídeos agora.
-        <a href="${SOCIALS.youtube}" target="_blank" rel="noopener noreferrer"><strong>Acesse o canal no YouTube ↗</strong></a>.
-      </p>`;
+
+    console.error("Erro:", error);
+
+    container.innerHTML = `
+      <p class="empty">
+        Não foi possível carregar os vídeos.
+        Visite nosso canal no YouTube!
+      </p>
+    `;
+
   }
+
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[char]);
-}
-function escapeAttribute(value) {
-  return escapeHTML(value).replace(/`/g, "&#96;");
+
+// PROTEÇÃO DE TEXTO
+function escapeHTML(text) {
+
+  return String(text).replace(/[&<>"']/g, function (char) {
+
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
+
+    return entities[char];
+
+  });
+
 }
