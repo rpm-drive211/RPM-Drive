@@ -1,4 +1,6 @@
-{
-  "videos": [],
-  "instructions": "Adicione vídeos em 'videos'. Exemplo: {\"id\":\"ID_DO_VIDEO\",\"title\":\"Título do vídeo\",\"category\":\"JETTA 2.0 TSI\"}. A miniatura é carregada automaticamente do YouTube."
-}
+[
+  {
+    "id": "-EsM6Uw0JMs",
+    "title": "JETTA 211 FULL INOX! O SOM DESSE 2.0 TSI NAS RUAS DE SÃO PAULO É INSANO! 🚀"
+  }
+]
