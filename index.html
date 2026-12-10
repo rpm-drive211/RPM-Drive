@@ -1,89 +1,228 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="RPM Drive — paixão pelo mundo automotivo.">
-  <title>RPM Drive | Paixão sobre quatro rodas</title>
+  <meta name="description" content="RPM Drive: carros, motores, projetos e paixão sobre quatro rodas.">
+  <title>RPM DRIVE | Paixão sobre quatro rodas</title>
+
+  <link rel="icon" href="assets/logo-rpm.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header class="header">
-    <a class="brand" href="#">
-      <span class="brand-icon">RPM</span>
-      <span>RPM <b>DRIVE</b></span>
+
+<header class="header">
+  <a class="brand" href="#inicio">
+    <img src="assets/logo-rpm.png" alt="RPM Drive" onerror="this.style.display='none'">
+    <span>RPM <b>DRIVE</b></span>
+  </a>
+
+  <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+    ☰
+  </button>
+
+  <nav class="navigation" id="navigation">
+    <a href="#inicio">Início</a>
+    <a href="#videos">Vídeos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#redes">Redes sociais</a>
+  </nav>
+
+  <a class="header-button" href="https://www.youtube.com/@RPMDriveCars" target="_blank" rel="noopener">
+    INSCREVA-SE ↗
+  </a>
+</header>
+
+<main>
+
+  <!-- CAPA PRINCIPAL -->
+  <section class="hero" id="inicio">
+    <div class="hero-content reveal">
+      <span class="eyebrow">MOTOR • VELOCIDADE • PAIXÃO</span>
+
+      <h1>
+        VIVA A PAIXÃO<br>
+        POR <span>QUATRO RODAS.</span>
+      </h1>
+
+      <p>
+        Carros, motores, projetos e histórias.
+        O universo automotivo em um só lugar.
+      </p>
+
+      <div class="hero-actions">
+        <a class="button primary" href="#videos">▶ ASSISTA AOS VÍDEOS</a>
+        <a class="button secondary" href="#sobre">CONHEÇA O RPM DRIVE</a>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <span>RPM DRIVE</span>
+      <span>PAIXÃO SEM LIMITES</span>
+    </div>
+  </section>
+
+  <!-- REDES SOCIAIS -->
+  <section class="social-section" id="redes">
+    <div class="section-heading center reveal">
+      <span class="eyebrow">ESTAMOS CONECTADOS</span>
+      <h2>ACOMPANHE O <span>RPM DRIVE</span></h2>
+      <p>Faça parte da nossa comunidade automotiva.</p>
+    </div>
+
+    <div class="social-grid">
+
+      <a class="social-card youtube"
+         href="https://www.youtube.com/@RPMDriveCars"
+         target="_blank" rel="noopener">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+        </svg>
+
+        <span>
+          <strong>YouTube</strong>
+          <small>@RPMDriveCars</small>
+        </span>
+
+        <b>↗</b>
+      </a>
+
+      <a class="social-card instagram"
+         href="https://www.instagram.com/rpm_drive211/"
+         target="_blank" rel="noopener">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+        </svg>
+
+        <span>
+          <strong>Instagram</strong>
+          <small>@rpm_drive211</small>
+        </span>
+
+        <b>↗</b>
+      </a>
+
+      <a class="social-card tiktok"
+         href="https://www.tiktok.com/@rpm.drive.cars"
+         target="_blank" rel="noopener">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M19.6 7.2a6.7 6.7 0 0 1-4.1-1.4v8.5a6.1 6.1 0 1 1-5.3-6v3.4a2.8 2.8 0 1 0 1.9 2.6V2h3.4a6.6 6.6 0 0 0 4.1 4.1v1.1Z"/>
+        </svg>
+
+        <span>
+          <strong>TikTok</strong>
+          <small>@rpm.drive.cars</small>
+        </span>
+
+        <b>↗</b>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- VÍDEO EM DESTAQUE -->
+  <section class="featured-section" id="videos">
+
+    <div class="section-heading reveal">
+      <span class="eyebrow">CONTEÚDO EXCLUSIVO</span>
+      <h2>VÍDEO EM <span>DESTAQUE</span></h2>
+      <p>Confira o conteúdo do RPM Drive diretamente aqui.</p>
+    </div>
+
+    <div class="featured-video">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/-EsM6Uw0JMs"
+        title="Vídeo em destaque RPM Drive"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <a class="button primary youtube-button"
+       href="https://www.youtube.com/@RPMDriveCars/videos"
+       target="_blank" rel="noopener">
+       VER MAIS VÍDEOS NO YOUTUBE ↗
     </a>
-    <nav>
-      <a href="#inicio">Início</a>
-      <a href="#videos">Vídeos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#redes">Redes sociais</a>
-    </nav>
-    <a class="header-button" href="https://www.youtube.com/@RPMDriveCars" target="_blank" rel="noopener">INSCREVA-SE ↗</a>
-  </header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-overlay"></div>
-      <div class="hero-content reveal">
-        <span class="eyebrow">MOTOR • VELOCIDADE • PAIXÃO</span>
-        <h1>VIVA A<br>PAIXÃO POR<br><span>QUATRO RODAS.</span></h1>
-        <p>O universo automotivo em um só lugar. Máquinas, histórias, novidades e muita adrenalina.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="https://www.youtube.com/@RPMDriveCars" target="_blank" rel="noopener">▶ ASSISTA AOS VÍDEOS</a>
-          <a class="button secondary" href="#sobre">CONHEÇA O RPM DRIVE</a>
-        </div>
-      </div>
-      <div class="hero-tag">RPM DRIVE <span>EST. 2026</span></div>
-    </section>
+  </section>
 
-    <section class="social-strip" id="redes">
-      <div><span class="live-dot"></span> SIGA O RPM DRIVE</div>
-      <a href="https://www.youtube.com/@RPMDriveCars" target="_blank" rel="noopener">▶ YOUTUBE ↗</a>
-      <a href="https://www.instagram.com/rpm_drive211/" target="_blank" rel="noopener">◎ INSTAGRAM ↗</a>
-      <a href="https://www.tiktok.com/@rpm.drive.cars" target="_blank" rel="noopener">♪ TIKTOK ↗</a>
-    </section>
+  <!-- OUTROS VÍDEOS -->
+  <section class="videos-section">
+    <div class="section-heading reveal">
+      <span class="eyebrow">NOSSO CONTEÚDO</span>
+      <h2>MAIS DO <span>RPM DRIVE</span></h2>
+    </div>
 
-    <section class="section videos-section" id="videos">
-      <div class="section-heading reveal">
-        <div>
-          <span class="eyebrow">CONTEÚDO RPM DRIVE</span>
-          <h2>ÚLTIMOS <span>VÍDEOS</span></h2>
-        </div>
-        <a class="text-link" href="https://www.youtube.com/@RPMDriveCars/videos" target="_blank" rel="noopener">VER CANAL COMPLETO ↗</a>
-      </div>
-      <div class="video-grid" id="video-grid">
-        <div class="video-empty">Carregando vídeos...</div>
-      </div>
-    </section>
+    <div class="video-grid" id="video-grid">
+      <div class="video-empty">Carregando vídeos...</div>
+    </div>
+  </section>
 
-    <section class="about" id="sobre">
-      <div class="about-mark">RPM<span>.</span></div>
-      <div class="about-copy reveal">
-        <span class="eyebrow">NOSSA ESSÊNCIA</span>
-        <h2>MAIS QUE CARROS.<br><span>UMA PAIXÃO.</span></h2>
-        <p>O RPM Drive é o ponto de encontro de quem vive o mundo automotivo. Um espaço para compartilhar máquinas incríveis, histórias, projetos e tudo que faz o coração acelerar.</p>
-        <a class="button primary" href="https://www.youtube.com/@RPMDriveCars" target="_blank" rel="noopener">FAÇA PARTE DESSA PAIXÃO ↗</a>
-      </div>
-    </section>
+  <!-- SOBRE -->
+  <section class="about-section" id="sobre">
+    <div class="about-logo">
+      <img src="assets/logo-rpm.png" alt="Logo RPM Drive"
+           onerror="this.style.display='none'">
+      <span>RPM<span class="red">.</span></span>
+    </div>
 
-    <section class="final-cta">
-      <span class="eyebrow">ACELERE COM A GENTE</span>
-      <h2>SEU MUNDO É <span>RPM DRIVE.</span></h2>
-      <a class="button primary" href="https://www.instagram.com/rpm_drive211/" target="_blank" rel="noopener">SIGA NOSSA JORNADA ↗</a>
-    </section>
-  </main>
+    <div class="about-copy reveal">
+      <span class="eyebrow">NOSSA ESSÊNCIA</span>
+      <h2>MAIS QUE CARROS.<br><span>UMA PAIXÃO.</span></h2>
 
-  <footer>
-    <a class="brand" href="#"><span class="brand-icon">RPM</span><span>RPM <b>DRIVE</b></span></a>
-    <p>© <span id="year"></span> RPM Drive. Todos os direitos reservados.</p>
-    <a href="#inicio">VOLTAR AO TOPO ↑</a>
-  </footer>
-  <script src="script.js"></script>
+      <p>
+        O RPM Drive é o ponto de encontro de quem vive
+        o mundo automotivo. Um espaço para compartilhar
+        máquinas incríveis, histórias, projetos e tudo
+        que faz o coração acelerar.
+      </p>
+
+      <a class="button primary"
+         href="https://www.youtube.com/@RPMDriveCars"
+         target="_blank" rel="noopener">
+        FAÇA PARTE DESSA PAIXÃO ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- CHAMADA FINAL -->
+  <section class="final-cta">
+    <span class="eyebrow">ACELERE COM A GENTE</span>
+    <h2>SEU MUNDO É <span>RPM DRIVE.</span></h2>
+
+    <a class="button primary"
+       href="https://www.instagram.com/rpm_drive211/"
+       target="_blank" rel="noopener">
+       SIGA NOSSA JORNADA ↗
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <a class="brand" href="#inicio">
+    <span>RPM <b>DRIVE</b></span>
+  </a>
+
+  <p>© <span id="year"></span> RPM Drive. Todos os direitos reservados.</p>
+
+  <a href="#inicio">VOLTAR AO TOPO ↑</a>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
-
