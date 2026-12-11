@@ -1,43 +1,121 @@
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
+  // =====================================
   // MENU MOBILE
-  const menuButton = document.getElementById("menu-button");
-  const navigation = document.getElementById("navigation");
+  // =====================================
 
-  if (menuButton && navigation) {
+  const menuToggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("nav");
 
-    menuButton.addEventListener("click", function () {
+  if (menuToggle && nav) {
 
-      navigation.classList.toggle("open");
+    menuToggle.addEventListener("click", () => {
 
-      const opened = navigation.classList.contains("open");
+      const isOpen = nav.classList.toggle("open");
 
-      menuButton.setAttribute("aria-expanded", opened);
-
-      menuButton.textContent = opened ? "✕" : "☰";
+      menuToggle.classList.toggle("open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Fechar menu" : "Abrir menu"
+      );
 
     });
 
-    // Fecha o menu depois de clicar em um link
-    navigation.querySelectorAll("a").forEach(function (link) {
+    nav.querySelectorAll("a").forEach(link => {
 
-      link.addEventListener("click", function () {
+      link.addEventListener("click", () => {
 
-        navigation.classList.remove("open");
-
-        menuButton.setAttribute("aria-expanded", "false");
-
-        menuButton.textContent = "☰";
+        nav.classList.remove("open");
+        menuToggle.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
 
       });
+
+    });
+
+    document.addEventListener("keydown", event => {
+
+      if (event.key === "Escape") {
+        nav.classList.remove("open");
+        menuToggle.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
 
     });
 
   }
 
 
-  // ANO AUTOMÁTICO NO RODAPÉ
+  // =====================================
+  // HEADER AO ROLAR
+  // =====================================
+
+  const header = document.getElementById("header");
+
+  function updateHeader() {
+
+    if (!header) return;
+
+    if (window.scrollY > 40) {
+      header.style.background = "rgba(5,5,5,.97)";
+    } else {
+      header.style.background = "rgba(8,8,8,.88)";
+    }
+
+  }
+
+  window.addEventListener("scroll", updateHeader, {
+    passive: true
+  });
+
+  updateHeader();
+
+
+  // =====================================
+  // ANIMAÇÕES DAS SEÇÕES
+  // =====================================
+
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("active");
+          revealObserver.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
+  } else {
+
+    revealElements.forEach(element => {
+      element.classList.add("active");
+    });
+
+  }
+
+
+  // =====================================
+  // ANO AUTOMÁTICO
+  // =====================================
+
   const year = document.getElementById("year");
 
   if (year) {
@@ -45,140 +123,181 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  // CARREGAR VÍDEOS
-  loadVideos();
+  // =====================================
+  // YOUTUBE / VIDEOS.JSON
+  // =====================================
 
-});
+  const videoFrame = document.getElementById("videoFrame");
+  const videoTitle = document.getElementById("videoTitle");
+  const videoCategory = document.getElementById("videoCategory");
+  const videoList = document.getElementById("videoList");
+
+  const fallbackVideo = {
+    id: "-EsM6Uw0JMs",
+    title: "RPM Drive - Volkswagen Jetta 2.0 TSI",
+    category: "PROJETO AUTOMOTIVO"
+  };
 
 
-async function loadVideos() {
+  function showVideo(video, buttons = []) {
 
-  const container = document.getElementById("video-list");
+    if (!videoFrame || !video) return;
 
-  if (!container) return;
+    // Aceita apenas IDs válidos do YouTube.
+    const validId = /^[a-zA-Z0-9_-]{11}$/.test(video.id);
 
-  try {
+    if (!validId) return;
 
-    const response = await fetch("./videos.json", {
-      cache: "no-store"
-    });
+    const iframe = document.createElement("iframe");
 
-    if (!response.ok) {
-      throw new Error("Erro ao carregar videos.json");
+    iframe.src =
+      "https://www.youtube.com/embed/" +
+      encodeURIComponent(video.id);
+
+    iframe.title = video.title || "RPM DRIVE - YouTube";
+
+    iframe.loading = "lazy";
+
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+    iframe.allowFullscreen = true;
+
+    videoFrame.replaceChildren(iframe);
+
+    if (videoTitle) {
+      videoTitle.textContent = video.title || "RPM DRIVE";
     }
 
-    const data = await response.json();
-
-    const videos = Array.isArray(data.videos)
-      ? data.videos
-      : [];
-
-    if (videos.length === 0) {
-
-      container.innerHTML = `
-        <p class="empty">
-          Em breve, novos vídeos do RPM Drive!
-          Acompanhe nossas redes sociais.
-        </p>
-      `;
-
-      return;
-
+    if (videoCategory) {
+      videoCategory.textContent =
+        video.category || "PROJETO AUTOMOTIVO";
     }
 
-    container.innerHTML = "";
+    buttons.forEach(button => {
 
-    videos.forEach(function (video) {
-
-      if (!video.id) return;
-
-      const videoId = encodeURIComponent(video.id);
-
-      const title = escapeHTML(
-        video.title || "Vídeo do RPM Drive"
+      button.classList.toggle(
+        "active",
+        button.dataset.videoId === video.id
       );
 
-      const category = escapeHTML(
-        video.category || "RPM DRIVE"
-      );
-
-      const videoUrl =
-        "https://www.youtube.com/watch?v=" + videoId;
-
-      const thumbnail =
-        "https://img.youtube.com/vi/" +
-        videoId +
-        "/hqdefault.jpg";
-
-      const card = document.createElement("a");
-
-      card.className = "video-card";
-
-      card.href = videoUrl;
-
-      card.target = "_blank";
-
-      card.rel = "noopener noreferrer";
-
-      card.innerHTML = `
-        <img
-          class="video-image"
-          src="${thumbnail}"
-          alt="${title}"
-          loading="lazy">
-
-        <div class="video-info">
-
-          <small>${category}</small>
-
-          <h3>${title}</h3>
-
-        </div>
-      `;
-
-      container.appendChild(card);
-
     });
-
-    if (container.children.length === 0) {
-      container.innerHTML = `
-        <p class="empty">
-          Ainda não existem vídeos cadastrados.
-        </p>
-      `;
-    }
-
-  } catch (error) {
-
-    console.error("Erro:", error);
-
-    container.innerHTML = `
-      <p class="empty">
-        Não foi possível carregar os vídeos.
-        Visite nosso canal no YouTube!
-      </p>
-    `;
 
   }
 
-}
+
+  function renderVideoList(videos) {
+
+    if (!videoList) return;
+
+    videoList.replaceChildren();
+
+    if (videos.length <= 1) return;
+
+    videos.forEach(video => {
+
+      if (!/^[a-zA-Z0-9_-]{11}$/.test(video.id)) return;
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "video-item";
+      button.dataset.videoId = video.id;
+
+      const title = document.createElement("strong");
+      title.textContent = video.title || "Vídeo RPM DRIVE";
+
+      const category = document.createElement("span");
+      category.textContent = video.category || "AUTOMOTIVE";
+
+      button.append(title, category);
+
+      button.addEventListener("click", () => {
+
+        showVideo(video, videoList.querySelectorAll(".video-item"));
+
+      });
+
+      videoList.appendChild(button);
+
+    });
+
+  }
 
 
-// PROTEÇÃO DE TEXTO
-function escapeHTML(text) {
+  async function loadVideos() {
 
-  return String(text).replace(/[&<>"']/g, function (char) {
+    if (!videoFrame) return;
 
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
+    try {
 
-    return entities[char];
+      const response = await fetch("videos.json", {
+        cache: "no-cache"
+      });
+
+      if (!response.ok) {
+        throw new Error("Não foi possível carregar videos.json");
+      }
+
+      const data = await response.json();
+
+      const videos = Array.isArray(data.videos)
+        ? data.videos.filter(video =>
+            video &&
+            typeof video.id === "string" &&
+            /^[a-zA-Z0-9_-]{11}$/.test(video.id)
+          )
+        : [];
+
+      const finalVideos = videos.length
+        ? videos
+        : [fallbackVideo];
+
+      renderVideoList(finalVideos);
+      showVideo(finalVideos[0], videoList?.querySelectorAll(".video-item") || []);
+
+    } catch (error) {
+
+      console.error("Erro ao carregar vídeos:", error);
+
+      // O vídeo principal continua disponível mesmo
+      // se o arquivo JSON não puder ser carregado.
+      showVideo(fallbackVideo);
+
+    }
+
+  }
+
+  loadVideos();
+
+
+  // =====================================
+  // ANO E NAVEGAÇÃO
+  // =====================================
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener("click", event => {
+
+      const targetId = link.getAttribute("href");
+
+      if (!targetId || targetId === "#") return;
+
+      const target = document.querySelector(targetId);
+
+      if (!target) return;
+
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    });
 
   });
 
-}
+});
