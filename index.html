@@ -4,225 +4,450 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="RPM DRIVE - Projetos automotivos, performance, carros e cultura automotiva.">
 
-  <meta name="description" content="RPM Drive: paixão por carros, projetos automotivos, encontros e conteúdos. Acompanhe nossas redes sociais.">
+  <title>RPM DRIVE | Automotive Culture</title>
 
-  <title>RPM Drive | Universo Automotivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="icon" href="assets/logo-rpm-drive.webp" type="image/webp">
   <link rel="stylesheet" href="style.css">
-
   <script src="script.js" defer></script>
 </head>
 
 <body>
 
-  <!-- CABEÇALHO -->
-  <header class="header">
-    <a href="#inicio" class="logo">
-      <img src="assets/logo-rpm-drive.webp" alt="RPM Drive">
-    </a>
+  <header class="header" id="header">
+    <div class="container navbar">
 
-    <button class="menu-button" id="menu-button"
-      aria-label="Abrir menu"
-      aria-expanded="false">
-      ☰
-    </button>
+      <a href="#inicio" class="logo">
+        <img src="assets/logo-rpm-drive.webp" alt="RPM DRIVE">
+      </a>
 
-    <nav class="navigation" id="navigation">
-      <a href="#inicio">Início</a>
-      <a href="#jetta">Meu carro</a>
-      <a href="#conteudo">Conteúdo</a>
-      <a href="#redes">Redes sociais</a>
-    </nav>
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#garagem">Garagem</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#conteudo">Conteúdo</a>
+        <a href="#redes" class="nav-cta">Redes sociais ↗</a>
+      </nav>
+
+    </div>
   </header>
 
 
   <main>
 
-    <!-- APRESENTAÇÃO -->
+    <!-- HERO -->
+
     <section class="hero" id="inicio">
 
-      <div class="hero-content">
+      <div class="hero-overlay"></div>
 
-        <span class="tag">UNIVERSO AUTOMOTIVO</span>
+      <div class="container hero-container">
 
-        <h1>
-          PAIXÃO POR CARROS.
-          <span>SEM LIMITES.</span>
-        </h1>
+        <div class="hero-content">
 
-        <p>
-          Bem-vindo ao RPM Drive!
-
-          Um projeto criado para compartilhar a paixão
-          pelo mundo automotivo, mostrando carros,
-          modificações, projetos, encontros e experiências.
-        </p>
-
-        <a href="#redes" class="button">
-          CONHEÇA NOSSAS REDES
-        </a>
-
-      </div>
-
-    </section>
-
-
-    <!-- MEU JETTA -->
-    <section class="section" id="jetta">
-
-      <div class="section-title">
-        <span class="tag">NA GARAGEM</span>
-        <h2>MEU <span>JETTA.</span></h2>
-
-        <p>
-          Conheça o projeto que atualmente representa
-          o RPM Drive.
-        </p>
-      </div>
-
-      <article class="car-card">
-
-        <div class="car-image">
-          <img
-            src="assets/jetta-rpm-drive.webp"
-            alt="Volkswagen Jetta 2.0 TSI branco do RPM Drive"
-            loading="lazy">
-        </div>
-
-        <div class="car-info">
-
-          <span class="car-brand">VOLKSWAGEN</span>
-
-          <h3>JETTA 2.0 TSI</h3>
-
-          <div class="stage">
-            STAGE 2 👹
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            AUTOMOTIVE LIFESTYLE
           </div>
 
-          <ul>
-            <li>Sabooor 911</li>
-            <li>Downpipe</li>
-            <li>Stage 2</li>
-          </ul>
+          <h1>
+            RPM
+            <span>DRIVE</span>
+          </h1>
 
-          <p>
-            Esse é o nosso projeto atual, mas o RPM Drive
-            não se limita a um único carro.
-            Aqui tem espaço para muitas outras máquinas!
+          <p class="hero-description">
+            Muito além de carros. Uma paixão por projetos,
+            modificações, performance e pelo verdadeiro
+            universo automotivo.
           </p>
+
+          <div class="hero-actions">
+            <a href="#garagem" class="btn btn-primary">
+              CONHEÇA A GARAGEM <span>↗</span>
+            </a>
+
+            <a href="#videos" class="btn btn-outline">
+              ASSISTIR VÍDEOS <span>▶</span>
+            </a>
+          </div>
 
         </div>
 
-      </article>
-
-    </section>
-
-
-    <!-- CONTEÚDO -->
-    <section class="section" id="conteudo">
-
-      <div class="section-title">
-        <span class="tag">NOSSO UNIVERSO</span>
-        <h2>CONTEÚDO <span>AUTOMOTIVO.</span></h2>
-
-        <p>
-          Do Jetta a outros carros, projetos, modificações,
-          encontros e tudo que envolve o mundo automotivo.
-        </p>
-      </div>
-
-      <div class="video-list" id="video-list">
-
-        <p class="loading">
-          Carregando conteúdos...
-        </p>
+        <div class="hero-index">
+          <span>01</span>
+          <div></div>
+          AUTOMOTIVE CULTURE
+        </div>
 
       </div>
 
-      <a
-        href="https://www.youtube.com/@RPMDriveCars"
-        class="button button-outline"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        ACESSAR YOUTUBE
-
+      <a href="#sobre" class="scroll-indicator">
+        <span></span>
+        ROLE PARA EXPLORAR
       </a>
 
     </section>
 
 
-    <!-- REDES SOCIAIS -->
-    <section class="section social-section" id="redes">
+    <!-- FAIXA ANIMADA -->
 
-      <div class="section-title">
-        <span class="tag">FAÇA PARTE</span>
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>RPM DRIVE ✦ AUTOMOTIVE CULTURE ✦ PERFORMANCE ✦ PROJECT CARS ✦ </span>
+        <span>RPM DRIVE ✦ AUTOMOTIVE CULTURE ✦ PERFORMANCE ✦ PROJECT CARS ✦ </span>
+      </div>
+    </div>
 
-        <h2>ACOMPANHE O <span>RPM DRIVE.</span></h2>
 
-        <p>
-          Siga nossas redes sociais e acompanhe
-          todos os conteúdos e novidades.
-        </p>
+    <!-- SOBRE -->
+
+    <section class="section about" id="sobre">
+
+      <div class="container about-grid">
+
+        <div class="about-image reveal">
+          <img
+            src="assets/jetta-rpm-drive.webp"
+            alt="Projeto Volkswagen Jetta RPM DRIVE"
+            loading="lazy">
+
+          <div class="image-caption">
+            <span>RPM DRIVE</span>
+            <span>EST. AUTOMOTIVE CULTURE</span>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+
+          <div class="section-label">01 / QUEM SOMOS</div>
+
+          <h2 class="section-title">
+            PAIXÃO QUE<br>
+            <span>ACELERA.</span>
+          </h2>
+
+          <p>
+            A RPM DRIVE nasceu da paixão pelo universo automotivo.
+            Um espaço dedicado a projetos, modificações,
+            experiências e tudo aquilo que movimenta a cultura
+            dos apaixonados por carros.
+          </p>
+
+          <p>
+            Nossa garagem começa com uma história, mas não
+            termina em apenas um carro. Cada projeto tem
+            sua identidade, personalidade e evolução.
+          </p>
+
+          <div class="signature">
+            <span></span>
+            RPM DRIVE — MUITO ALÉM DE DIRIGIR.
+          </div>
+
+        </div>
+
       </div>
 
-      <div class="social-list">
-
-        <a
-          href="https://www.youtube.com/@RPMDriveCars"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="social-card">
-
-          <span class="social-symbol youtube">▶</span>
-
-          <span class="social-text">
-            <strong>YouTube</strong>
-            <small>Vídeos e conteúdos automotivos</small>
-          </span>
-
-          <span class="arrow">↗</span>
-
-        </a>
+    </section>
 
 
-        <a
-          href="https://www.instagram.com/rpm_drive211/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="social-card">
+    <!-- GARAGEM -->
 
-          <span class="social-symbol instagram">◎</span>
+    <section class="section garage" id="garagem">
 
-          <span class="social-text">
-            <strong>Instagram</strong>
-            <small>Fotos, novidades e bastidores</small>
-          </span>
+      <div class="container">
 
-          <span class="arrow">↗</span>
+        <div class="section-heading reveal">
 
-        </a>
+          <div>
+            <div class="section-label">02 / NOSSOS PROJETOS</div>
+
+            <h2 class="section-title">
+              NOSSA <span>GARAGEM.</span>
+            </h2>
+
+            <p class="section-description">
+              Máquinas, histórias e projetos construídos
+              com personalidade.
+            </p>
+          </div>
+
+          <div class="project-number">001</div>
+
+        </div>
 
 
-        <a
-          href="https://www.tiktok.com/@rpm.drive.cars"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="social-card">
+        <article class="car-card reveal">
 
-          <span class="social-symbol tiktok">♪</span>
+          <div class="car-photo">
+            <img
+              src="assets/jetta-rpm-drive.webp"
+              alt="Volkswagen Jetta 2.0 TSI"
+              loading="lazy">
 
-          <span class="social-text">
-            <strong>TikTok</strong>
-            <small>Vídeos curtos e projetos</small>
-          </span>
+            <span class="project-tag">PROJECT 001</span>
+          </div>
 
-          <span class="arrow">↗</span>
+          <div class="car-details">
 
-        </a>
+            <div class="car-category">
+              VOLKSWAGEN / PERFORMANCE
+            </div>
+
+            <h3>
+              JETTA<br>
+              <span>2.0 TSI</span>
+            </h3>
+
+            <p>
+              Nosso projeto em destaque. Uma máquina que
+              representa a personalidade e a essência da RPM DRIVE.
+            </p>
+
+            <div class="spec-list">
+
+              <div class="spec-item">
+                <span>MOTORIZAÇÃO</span>
+                <strong>2.0 TSI</strong>
+              </div>
+
+              <div class="spec-item">
+                <span>PREPARAÇÃO</span>
+                <strong>STAGE 2 👹</strong>
+              </div>
+
+              <div class="spec-item">
+                <span>ESCAPE</span>
+                <strong>DOWNPIPE</strong>
+              </div>
+
+              <div class="spec-item">
+                <span>PROJETO</span>
+                <strong>SABOOOR 911</strong>
+              </div>
+
+            </div>
+
+            <a href="#videos" class="btn btn-primary">
+              VER VÍDEO DO PROJETO ↗
+            </a>
+
+          </div>
+
+        </article>
+
+        <p class="garage-note">
+          <span>+</span> NOVOS PROJETOS EM BREVE.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- VÍDEOS -->
+
+    <section class="section videos" id="videos">
+
+      <div class="container">
+
+        <div class="section-heading centered reveal">
+
+          <div class="section-label">03 / RPM DRIVE MEDIA</div>
+
+          <h2 class="section-title">
+            PLAY <span>THE DRIVE.</span>
+          </h2>
+
+          <p class="section-description">
+            Nossos projetos, experiências e momentos
+            dentro do universo automotivo.
+          </p>
+
+        </div>
+
+
+        <div class="video-layout reveal">
+
+          <div class="video-frame" id="videoFrame">
+            <div class="video-placeholder">
+              <div class="loader"></div>
+              <p>CARREGANDO VÍDEO...</p>
+            </div>
+          </div>
+
+          <div class="video-information">
+
+            <div class="section-label">FEATURED VIDEO</div>
+
+            <h3 id="videoTitle">
+              RPM DRIVE
+            </h3>
+
+            <p id="videoCategory">
+              PROJETO AUTOMOTIVO
+            </p>
+
+            <a
+              href="https://www.youtube.com/@RPMDriveCars"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="youtube-link">
+              VISITAR NOSSO YOUTUBE ↗
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="video-list" id="videoList"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTEÚDO -->
+
+    <section class="section content" id="conteudo">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <div>
+            <div class="section-label">04 / NOSSO UNIVERSO</div>
+
+            <h2 class="section-title">
+              MUITO MAIS <span>QUE ACELERAR.</span>
+            </h2>
+
+            <p class="section-description">
+              Tudo que movimenta a RPM DRIVE.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="content-grid">
+
+          <article class="content-card reveal">
+            <span class="content-number">01</span>
+            <div class="content-icon">01</div>
+            <h3>PROJETOS</h3>
+            <p>
+              Acompanhe nossos carros, modificações,
+              preparações e evolução.
+            </p>
+          </article>
+
+          <article class="content-card reveal">
+            <span class="content-number">02</span>
+            <div class="content-icon">02</div>
+            <h3>PERFORMANCE</h3>
+            <p>
+              Potência, upgrades, preparação e
+              tecnologia automotiva.
+            </p>
+          </article>
+
+          <article class="content-card reveal">
+            <span class="content-number">03</span>
+            <div class="content-icon">03</div>
+            <h3>AUTOMOTIVE LIFE</h3>
+            <p>
+              Encontros, experiências, bastidores
+              e cultura automotiva.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- REDES SOCIAIS -->
+
+    <section class="section social" id="redes">
+
+      <div class="container">
+
+        <div class="social-heading reveal">
+
+          <div class="section-label">05 / CONNECT WITH US</div>
+
+          <h2 class="section-title">
+            SIGA A <span>RPM DRIVE.</span>
+          </h2>
+
+          <p class="section-description">
+            Faça parte da nossa comunidade e acompanhe
+            cada novidade dos nossos projetos.
+          </p>
+
+        </div>
+
+
+        <div class="social-grid">
+
+          <a
+            href="https://www.youtube.com/@RPMDriveCars"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-card reveal">
+
+            <span class="social-symbol">▶</span>
+            <h3>YOUTUBE</h3>
+            <p>VÍDEOS E PROJETOS</p>
+            <span class="social-arrow">↗</span>
+
+          </a>
+
+
+          <a
+            href="https://www.instagram.com/rpm_drive211/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-card reveal">
+
+            <span class="social-symbol">◎</span>
+            <h3>INSTAGRAM</h3>
+            <p>FOTOS E BASTIDORES</p>
+            <span class="social-arrow">↗</span>
+
+          </a>
+
+
+          <a
+            href="https://www.tiktok.com/@rpm.drive.cars"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-card reveal">
+
+            <span class="social-symbol">♪</span>
+            <h3>TIKTOK</h3>
+            <p>VÍDEOS E ENTRETENIMENTO</p>
+            <span class="social-arrow">↗</span>
+
+          </a>
+
+        </div>
 
       </div>
 
@@ -231,22 +456,45 @@
   </main>
 
 
-  <!-- RODAPÉ -->
+  <!-- FOOTER -->
+
   <footer class="footer">
 
-    <img
-      src="assets/logo-rpm-drive.webp"
-      alt="RPM Drive"
-      loading="lazy">
+    <div class="container">
 
-    <p>PAIXÃO POR CARROS. SEM LIMITES.</p>
+      <div class="footer-main">
 
-    <small>
-      © <span id="year"></span> RPM Drive.
-      Todos os direitos reservados.
-    </small>
+        <a href="#inicio" class="footer-logo">
+          <img src="assets/logo-rpm-drive.webp" alt="RPM DRIVE">
+        </a>
+
+        <p>
+          AUTOMOTIVE CULTURE.<br>
+          BUILT WITH PASSION.
+        </p>
+
+        <a href="#inicio" class="back-top">
+          VOLTAR AO TOPO ↑
+        </a>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <span>
+          © <span id="year"></span> RPM DRIVE. TODOS OS DIREITOS RESERVADOS.
+        </span>
+
+        <span>
+          FEITO COM <strong>♥</strong> E GASOLINA.
+        </span>
+
+      </div>
+
+    </div>
 
   </footer>
+
 
 </body>
 </html>
